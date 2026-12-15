@@ -1,21 +1,14 @@
 name: Napaka
-description: Prijava napake v aplikaciji
+description: Nekaj ne dela
 labels: ["bug"]
 body:
   - type: textarea
     id: kaj
     attributes:
-      label: Kaj se zgodi
+      label: Kaj ne dela
     validations:
       required: true
   - type: textarea
-    id: pricakovano
-    attributes:
-      label: Kaj bi se moralo zgoditi
-  - type: textarea
     id: koraki
     attributes:
-      label: Koraki za ponovitev
-      value: |
-        1. 
-        2. 
+      label: Kako pride do napake

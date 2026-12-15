@@ -1,6 +1,6 @@
 # Ekipa
 
-Vsak član se doda sam, s svojim prvim Pull Requestom (glej Wiki, stran Prvi koraki).
+Vsak se doda s svojim prvim PR.
 
 | Ime in priimek | GitHub | Vloga |
 | --- | --- | --- |

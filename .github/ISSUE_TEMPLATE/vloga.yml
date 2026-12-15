@@ -1,30 +1,17 @@
 name: Izbira vloge
-description: Izberi svojo vlogo v projektu
+description: Izberi svojo vlogo
 title: "Vloga: "
 labels: ["vodenje"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Izberi vlogo. Omejitve: Backend največ 2 člana, vse ostale vloge 1 član. Preveri v Wiki (Vloge članov), katere so še proste.
   - type: dropdown
     id: vloga
     attributes:
       label: Vloga
+      description: Proste vloge so v Wiki (Vloge članov).
       options:
-        - Backend razvijalec (največ 2)
-        - Frontend razvijalec (1)
-        - Skrbnik podatkovne baze (1)
-        - DevOps in tester (1)
-    validations:
-      required: true
-  - type: dropdown
-    id: znanje
-    attributes:
-      label: Koliko že znaš o tem?
-      options:
-        - Nič, rabim pomoč
-        - Malo
-        - Dovolj
+        - Backend razvijalec
+        - Frontend razvijalec
+        - Skrbnik podatkovne baze
+        - DevOps in tester
     validations:
       required: true
