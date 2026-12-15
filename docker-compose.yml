@@ -1,0 +1,35 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-ples}:${POSTGRES_PASSWORD:-ples}@db:5432/${POSTGRES_DB:-ples}
+      - SECRET_KEY=${SECRET_KEY:-dev-kljuc}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-ples}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-ples}
+      - POSTGRES_DB=${POSTGRES_DB:-ples}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ples}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

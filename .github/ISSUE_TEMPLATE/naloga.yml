@@ -1,0 +1,23 @@
+name: Naloga
+description: Nova naloga za projekt
+labels: ["naloga"]
+body:
+  - type: textarea
+    id: opis
+    attributes:
+      label: Opis
+      description: Kaj je treba narediti?
+    validations:
+      required: true
+  - type: textarea
+    id: koraki
+    attributes:
+      label: Koraki
+      value: |
+        - [ ] 
+        - [ ] 
+  - type: textarea
+    id: koncano
+    attributes:
+      label: Kdaj je končano
+      description: Kako vemo, da je naloga končana?
