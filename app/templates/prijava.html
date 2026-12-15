@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{#
+  Obrazec za prijavo (#24).
+  Pot v app.py pošlje:
+    podatki  - kar je dijak že vpisal (da se ob napaki ne izgubi), npr. {"ime": "Janez"}
+    napake   - napake po poljih, npr. {"email": "Ta email je že prijavljen."}
+    razredi  - seznam razredov za izbiro
+    zaprto   - True, ko je rok potekel ali so mesta zasedena (#36)
+    rok_prijave - besedilo roka, npr. "petka, 15. januarja 2027" (ni obvezno)
+#}
+
+{% macro koraki(id, ime, vrednost, najmanj, najvec, opis) %}
+<div class="koraki" data-koraki>
+  <button type="button" class="korak" data-korak="-1" aria-label="Manj: {{ opis }}">−</button>
+  <input type="number" id="{{ id }}" name="{{ ime }}" value="{{ vrednost }}" min="{{ najmanj }}" max="{{ najvec }}" inputmode="numeric" aria-label="{{ opis }}">
+  <button type="button" class="korak" data-korak="1" aria-label="Več: {{ opis }}">+</button>
+</div>
+{% endmacro %}
+
+{% block title %}Prijava na maturantski ples{% endblock %}
+{% block body_class %}dijak{% endblock %}
+
+{% block body %}
+{% set podatki = podatki or {} %}
+{% set napake = napake or {} %}
+<div class="ozadje-stran" aria-hidden="true">
+  {% for slika in ["ozadje.jpg", "ozadje-2.jpg", "ozadje-3.jpg", "ozadje-4.jpg", "ozadje-5.jpg", "ozadje-6.jpg", "ozadje-7.jpg", "ozadje-8.jpg", "ozadje-9.jpg"] %}
+  <span style="--i: {{ loop.index0 }}; background-image: url('{{ url_for('static', filename='img/' ~ slika) }}')"></span>
+  {% endfor %}
+</div>
+<header class="vabilo-glava">
+  <p class="uvod">Vabljeni na</p>
+  <h1>Maturantski ples<span class="leto">2027</span></h1>
+  {% if rok_prijave %}
+  <p class="rok">Prijave zbiramo do {{ rok_prijave }}.</p>
+  {% endif %}
+</header>
+
+<main class="px-3">
+  {% if zaprto %}
+  <section class="vabilo text-center">
+    <h2>Prijave so zaprte</h2>
+    <p class="pod-naslov mb-0">Rok za prijave je potekel ali pa so vsa mesta zasedena. Za vprašanja piši organizatorjem plesa.</p>
+  </section>
+  {% else %}
+  <form class="vabilo" method="post" action="{{ url_for('prijava') }}" novalidate>
+    <h2>Tvoja prijava</h2>
+    <p class="pod-naslov">Izpolni enkrat za vso svojo družbo. Polja brez oznake so obvezna.</p>
+
+    {% if napake %}
+    <div class="alert alert-ples mb-4" role="alert">
+      Prijava še ni oddana. Popravi označena polja in jo oddaj znova.
+    </div>
+    {% endif %}
+
+    <div class="row g-3 mb-3">
+      <div class="col-sm-6">
+        <label for="ime" class="form-label">Ime</label>
+        <input id="ime" name="ime" class="form-control{% if napake.ime %} is-invalid{% endif %}" value="{{ podatki.ime or '' }}" autocomplete="given-name" placeholder="Janez" required>
+        {% if napake.ime %}<div class="invalid-feedback">{{ napake.ime }}</div>{% endif %}
+      </div>
+      <div class="col-sm-6">
+        <label for="priimek" class="form-label">Priimek</label>
+        <input id="priimek" name="priimek" class="form-control{% if napake.priimek %} is-invalid{% endif %}" value="{{ podatki.priimek or '' }}" autocomplete="family-name" placeholder="Novak" required>
+        {% if napake.priimek %}<div class="invalid-feedback">{{ napake.priimek }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input id="email" name="email" type="email" class="form-control{% if napake.email %} is-invalid{% endif %}" value="{{ podatki.email or '' }}" autocomplete="email" placeholder="janez.novak@gmail.com" required>
+      {% if napake.email %}<div class="invalid-feedback">{{ napake.email }}</div>{% endif %}
+    </div>
+
+    <div class="mb-4">
+      <label for="razred" class="form-label">Razred</label>
+      <select id="razred" name="razred" class="form-select{% if napake.razred %} is-invalid{% endif %}" required>
+        <option value="" disabled{% if not podatki.razred %} selected{% endif %}>Izberi svoj razred</option>
+        {% for r in razredi %}
+        <option value="{{ r }}"{% if podatki.razred == r %} selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+      </select>
+      {% if napake.razred %}<div class="invalid-feedback">{{ napake.razred }}</div>{% endif %}
+    </div>
+
+    <div class="mb-4">
+      <label for="st_oseb" class="form-label">Koliko oseb prijavljaš?</label>
+      <div class="d-flex align-items-center gap-3">
+        {{ koraki("st_oseb", "st_oseb", podatki.st_oseb or 1, 1, 11, "Število oseb") }}
+        <span class="text-body-secondary">oseb, skupaj s tabo</span>
+      </div>
+      {% if napake.st_oseb %}<div class="text-danger small mt-2">{{ napake.st_oseb }}</div>{% endif %}
+      <div class="pravilo mt-3">
+        <p class="mb-1">Štej sebe in vse, ki bodo večerjali za tvojo mizo, največ 11 oseb.</p>
+        <p class="mb-0">Soplesalca ali soplesalko <strong>iz svojega razreda ne štej</strong>, ker se prijavi sam. Če ni iz tvojega razreda in bo sedel za tvojo mizo, ga štej.</p>
+      </div>
+    </div>
+
+    {% set diete = [
+      ("vegetarijansko", "Vegetarijansko"),
+      ("vegansko", "Vegansko"),
+      ("brez_glutena", "Brez glutena"),
+      ("brez_laktoze", "Brez laktoze"),
+    ] %}
+    <fieldset class="mb-4" aria-describedby="prehrana-opis">
+      <legend class="form-label mb-1">Prehrana</legend>
+      <p id="prehrana-opis" class="form-text mt-0 mb-2">Za koliko oseb potrebuješ poseben obrok? Ostali dobijo običajni meni.</p>
+      {% for kljuc, naziv in diete %}
+      <div class="vrstica-dieta">
+        <span>{{ naziv }}</span>
+        {{ koraki("p_" ~ kljuc, "prehrana_" ~ kljuc, podatki["prehrana_" ~ kljuc] or 0, 0, 11, naziv) }}
+      </div>
+      {% endfor %}
+      <div class="vrstica-dieta ostali">
+        <span>Običajni meni <span class="text-body-tertiary small">(izračuna se samo)</span></span>
+        <span><strong id="ostali">1</strong>×</span>
+      </div>
+      <div id="prehrana-napaka" class="napaka-prehrana" role="alert"{% if not napake.prehrana %} hidden{% endif %}>
+        {{ napake.prehrana or "Posebnih obrokov je več kot oseb. Zmanjšaj število pri prehrani ali povečaj število oseb." }}
+      </div>
+    </fieldset>
+
+    <div class="mb-3">
+      <label for="alergije" class="form-label">Alergije <span class="neobvezno">(ni obvezno)</span></label>
+      <input id="alergije" name="alergije" class="form-control" value="{{ podatki.alergije or '' }}" placeholder="Na primer oreščki">
+    </div>
+
+    <div class="mb-4">
+      <label for="opombe" class="form-label">Opombe <span class="neobvezno">(ni obvezno)</span></label>
+      <textarea id="opombe" name="opombe" class="form-control" rows="3" placeholder="Karkoli, kar naj organizatorji vedo">{{ podatki.opombe or '' }}</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-ples w-100">Oddaj prijavo</button>
+  </form>
+  {% endif %}
+</main>
+
+<footer class="noga-dijak">Vprašanja? Piši organizatorjem plesa.</footer>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Gumba − in + ob številskih poljih ter izračun obrokov "običajni meni"
+  const osebe = document.getElementById("st_oseb");
+  if (osebe) {
+    const diete = [...document.querySelectorAll('input[name^="prehrana_"]')];
+
+    document.querySelectorAll("[data-koraki]").forEach((skupina) => {
+      const polje = skupina.querySelector("input");
+      skupina.querySelectorAll("[data-korak]").forEach((gumb) => {
+        gumb.addEventListener("click", () => {
+          const nova = Number(polje.value || 0) + Number(gumb.dataset.korak);
+          polje.value = Math.min(Number(polje.max), Math.max(Number(polje.min), nova));
+          polje.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+      });
+    });
+
+    function preracunaj() {
+      const vsehOseb = Number(osebe.value || 0);
+      const posebnih = diete.reduce((vsota, d) => vsota + Number(d.value || 0), 0);
+      const ostali = vsehOseb - posebnih;
+      document.getElementById("ostali").textContent = Math.max(0, ostali);
+      document.getElementById("prehrana-napaka").hidden = ostali >= 0;
+      diete.forEach((d) => (d.max = vsehOseb));
+    }
+    document.querySelector("form").addEventListener("input", preracunaj);
+    preracunaj();
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,363 @@
+/* Maturantski ples – skupni slog (doda se ZA bootstrap.min.css) */
+
+:root {
+  --polnoc: #0e0d0b;      /* črna (kot podlaga vabil) */
+  --zamet: #c9a24e;       /* zlata (gumbi, izbire) */
+  --sampanjec: #e6c77e;   /* zlate iskrice lestencev */
+  --sampanjec-temen: #9c7a2e;
+  --puder: #f6f3ec;       /* svetlo ozadje */
+  --papir: #ffffff;       /* kartica */
+  --crnilo: #1a1712;
+  --siva: #6b6458;
+  --rob: #e6dfcf;
+
+  --bs-body-font-family: "Manrope", system-ui, sans-serif;
+  --bs-body-color: var(--crnilo);
+  --bs-body-bg: var(--puder);
+  --bs-border-color: var(--rob);
+  --bs-focus-ring-color: rgba(201, 162, 78, .35);
+  --bs-link-color-rgb: 156, 122, 46;
+}
+
+.pisava-ples { font-family: "Bodoni Moda", Didot, serif; font-optical-sizing: auto; }
+
+/* ---------- STRANI ZA DIJAKE ---------- */
+
+.dijak { background: var(--polnoc); min-height: 100vh; }
+
+/* Glava kot vabilo */
+.vabilo-glava {
+  position: relative;
+  color: #fff;
+  text-align: center;
+  padding: 4rem 1.25rem 6rem;
+}
+/* zlate lučke okoli napisa */
+.vabilo-glava::before {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(230,199,126,.6) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 14%, rgba(230,199,126,.75) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 92% 62%, rgba(230,199,126,.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 6% 74%, rgba(230,199,126,.45) 0 1.5px, transparent 2.5px);
+}
+.vabilo-glava > * { position: relative; }
+
+/* Fotografije s plesa po celi dolžini strani, ena pod drugo */
+.dijak { position: relative; }
+.dijak > header, .dijak > main, .dijak > footer { position: relative; z-index: 1; }
+.ozadje-stran {
+  position: fixed; inset: 0; z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Fotografije čez celo ozadje, ki se počasi prelivajo ena v drugo */
+.ozadje-stran span {
+  position: absolute; inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0;
+  animation: menjava-slik 54s linear infinite both;
+  animation-delay: calc(var(--i) * 6s - 1.5s);
+}
+@keyframes menjava-slik {
+  0% { opacity: 0; }
+  2.2% { opacity: 1; }
+  11.1% { opacity: 1; }
+  13.3% { opacity: 0; }
+  100% { opacity: 0; }
+}
+/* Kdor ima vklopljeno "zmanjšano gibanje", vidi samo prvo sliko */
+@media (prefers-reduced-motion: reduce) {
+  .ozadje-stran span { animation: none; }
+  .ozadje-stran span:first-child { opacity: 1; }
+}
+/* temna tančica čez slike, da je besedilo berljivo */
+.ozadje-stran::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14,13,11,.45), rgba(14,13,11,.68) 40%, rgba(14,13,11,.8)),
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,162,78,.18), transparent 70%);
+}
+.vabilo-glava .uvod {
+  font-size: .95rem;
+  color: var(--sampanjec);
+  letter-spacing: .04em;
+  margin-bottom: .25rem;
+}
+.vabilo-glava h1 {
+  font-family: "Pinyon Script", "Bodoni Moda", cursive;
+  font-weight: 400;
+  font-size: clamp(3.4rem, 17vw, 6rem);
+  line-height: 1.05;
+  margin: 0;
+  text-shadow: 0 0 28px rgba(230,199,126,.35);
+}
+.vabilo-glava h1 .leto {
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-weight: 300;
+  font-size: .22em;
+  letter-spacing: .6em;
+  margin: .4rem 0 0 .6em;
+  color: var(--sampanjec);
+  text-shadow: none;
+}
+.vabilo-glava .rok {
+  margin: 1.5rem auto 0;
+  max-width: 22rem;
+  font-size: .95rem;
+  color: rgba(255,255,255,.78);
+}
+
+/* Kartica (papir vabila) z dvojnim zlatim robom */
+.vabilo {
+  position: relative;
+  max-width: 34rem;
+  margin: -3.5rem auto 0;
+  background: var(--papir);
+  border-radius: 1.25rem;
+  padding: 2.25rem 1.5rem 2rem;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+}
+.vabilo::before {
+  content: "";
+  position: absolute;
+  inset: .55rem;
+  border: 1px solid var(--sampanjec);
+  border-radius: .85rem;
+  pointer-events: none;
+}
+@media (min-width: 576px) { .vabilo { padding: 2.75rem 2.75rem 2.5rem; } }
+
+.vabilo h2 {
+  font-family: "Bodoni Moda", Didot, serif;
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin-bottom: .35rem;
+}
+.vabilo .pod-naslov { color: var(--siva); font-size: .95rem; margin-bottom: 1.75rem; }
+
+/* Polja */
+.form-label { font-weight: 600; font-size: .92rem; margin-bottom: .4rem; }
+.form-label .neobvezno { font-weight: 400; color: var(--siva); }
+.form-control, .form-select {
+  border-radius: .7rem;
+  padding: .75rem .95rem;
+  border-color: var(--rob);
+  background-color: #fff;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--sampanjec-temen);
+  box-shadow: 0 0 0 .25rem var(--bs-focus-ring-color);
+}
+.form-control::placeholder { color: #aaa294; }
+.form-text { color: var(--siva); }
+
+/* Izbira kot "gumbki" (število oseb, prehrana) */
+.izbira { display: flex; flex-wrap: wrap; gap: .5rem; }
+.izbira .btn {
+  border: 1px solid var(--rob);
+  background: #fff;
+  color: var(--crnilo);
+  border-radius: 999px;
+  padding: .55rem 1rem;
+  font-weight: 500;
+}
+.izbira.stevilo .btn { width: 3.25rem; padding-inline: 0; font-weight: 700; }
+.izbira .btn:hover { border-color: var(--sampanjec-temen); }
+.izbira .btn-check:checked + .btn {
+  background: var(--zamet);
+  border-color: var(--zamet);
+  color: var(--crnilo);
+}
+.izbira .btn-check:focus-visible + .btn { box-shadow: 0 0 0 .25rem var(--bs-focus-ring-color); }
+
+/* Glavni gumb */
+.btn-ples {
+  --bs-btn-bg: var(--zamet);
+  --bs-btn-color: var(--crnilo);
+  --bs-btn-border-color: var(--zamet);
+  --bs-btn-hover-bg: var(--polnoc);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: var(--polnoc);
+  --bs-btn-active-bg: var(--polnoc);
+  --bs-btn-active-color: #fff;
+  --bs-btn-focus-shadow-rgb: 230, 199, 126;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: .9rem 1.5rem;
+}
+
+/* Napaka */
+.alert-ples {
+  background: #fbeaea;
+  border: 0;
+  border-left: 4px solid #b3261e;
+  color: #7c1d17;
+  border-radius: .6rem;
+}
+
+.noga-dijak {
+  text-align: center;
+  color: rgba(246, 238, 240, .5);
+  font-size: .85rem;
+  padding: 2rem 1rem 2.5rem;
+}
+
+/* Potrditev */
+.kljukica {
+  width: 4rem; height: 4rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--zamet);
+  color: var(--crnilo);
+  font-size: 1.8rem;
+}
+.povzetek { margin: 1.75rem 0 0; }
+.povzetek > div {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: .7rem 0;
+  border-bottom: 1px dashed var(--rob);
+}
+.povzetek > div:last-child { border-bottom: 0; }
+.povzetek dt { font-weight: 400; color: var(--siva); }
+.povzetek dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+/* ---------- ADMIN ---------- */
+
+.admin { background: var(--puder); }
+.admin-nav { background: var(--polnoc); }
+.admin-nav .navbar-brand {
+  font-family: "Pinyon Script", cursive;
+  color: #fff;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.admin-nav .nav-link { color: rgba(246, 238, 240, .7); font-weight: 500; padding-inline: .9rem !important; }
+.admin-nav .nav-link:hover { color: #fff; }
+.admin-nav .nav-link.active { color: var(--sampanjec); }
+.admin-nav .btn-odjava {
+  color: var(--puder); border: 1px solid rgba(246, 238, 240, .3); border-radius: 999px;
+  padding: .35rem 1rem; font-size: .9rem;
+}
+.admin-nav .btn-odjava:hover { border-color: var(--sampanjec); color: var(--sampanjec); }
+
+.admin h1 {
+  font-family: "Bodoni Moda", Didot, serif;
+  font-weight: 500;
+  font-size: 2.1rem;
+  margin: 0;
+}
+.admin .povzetek-glave { color: var(--siva); margin: .25rem 0 0; }
+
+.plosca {
+  background: #fff;
+  border: 1px solid var(--rob);
+  border-radius: 1rem;
+}
+
+.btn-obrobljen {
+  border: 1px solid var(--rob); background: #fff; color: var(--crnilo);
+  border-radius: 999px; font-weight: 600; padding: .5rem 1.1rem;
+}
+.btn-obrobljen:hover { border-color: var(--sampanjec-temen); background: #fff; }
+
+/* Tabela prijav */
+.tabela-prijav { margin: 0; --bs-table-bg: transparent; }
+.tabela-prijav thead th {
+  font-size: .82rem; font-weight: 600; color: var(--siva);
+  border-bottom: 1px solid var(--rob); padding: .9rem 1rem; white-space: nowrap;
+}
+.tabela-prijav td { padding: .9rem 1rem; vertical-align: middle; border-color: #efe9dc; }
+.tabela-prijav tbody tr:hover td { background: #fbf8f1; }
+.tabela-prijav .ime { font-weight: 600; }
+.tabela-prijav .email { color: var(--siva); font-size: .88rem; }
+.znacka-razred {
+  display: inline-block; min-width: 2.6rem; text-align: center;
+  background: #f4ecd8; color: #7a5d1f; font-weight: 700; font-size: .85rem;
+  border-radius: .4rem; padding: .2rem .45rem;
+}
+.dejanje {
+  border: 0; background: transparent; color: var(--siva);
+  padding: .3rem .55rem; border-radius: .5rem; font-size: .9rem; font-weight: 600; text-decoration: none;
+}
+.dejanje:hover { background: #f3ede0; color: var(--crnilo); }
+.dejanje.brisi:hover { background: #fbeaea; color: #b3261e; }
+
+/* Statistika */
+.stevec { padding: 1.4rem 1.5rem; }
+.stevec .koliko {
+  font-family: "Bodoni Moda", Didot, serif;
+  font-size: 3rem; line-height: 1; font-weight: 500;
+}
+.stevec .koliko small { font-size: .45em; color: var(--siva); font-family: "Manrope", sans-serif; font-weight: 500; }
+.stevec .kaj { color: var(--siva); margin-top: .4rem; }
+.stevec.poudarjen { background: var(--polnoc); border-color: var(--polnoc); color: var(--puder); }
+.stevec.poudarjen .kaj, .stevec.poudarjen small { color: rgba(246, 238, 240, .7); }
+.zasedenost { height: .4rem; border-radius: 1rem; background: rgba(246, 238, 240, .2); margin-top: 1rem; overflow: hidden; }
+.zasedenost span { display: block; height: 100%; background: var(--sampanjec); }
+
+.vrstica-graf { display: grid; grid-template-columns: 2.8rem 1fr 2.2rem; align-items: center; gap: .9rem; padding: .55rem 0; }
+.vrstica-graf .stolpec { height: .85rem; border-radius: 1rem; background: #efe9dc; overflow: hidden; }
+.vrstica-graf .stolpec span { display: block; height: 100%; background: var(--zamet); border-radius: 1rem; }
+.vrstica-graf .st { font-weight: 700; text-align: right; }
+
+/* Nastavitve */
+.stanje-zaprto {
+  background: var(--polnoc); color: var(--puder); border-radius: 1rem; padding: 2rem 1.5rem; text-align: center;
+}
+.stanje-zaprto .naslov { font-family: "Pinyon Script", cursive; font-size: 2.4rem; color: var(--sampanjec); }
+.alert-uspeh {
+  background: #e8f3ed; border: 0; border-left: 4px solid #2e6b4f; color: #1f4d38; border-radius: .6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vabilo { animation: prihod .7s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes prihod { from { opacity: 0; transform: translateY(18px); } }
+}
+
+/* Paginacija v barvah plesa */
+.pagination { --bs-pagination-active-bg: var(--zamet); --bs-pagination-active-border-color: var(--zamet); --bs-pagination-active-color: var(--crnilo); --bs-pagination-color: var(--crnilo); --bs-pagination-border-radius: .6rem; }
+
+/* Števec − 3 + (število oseb, obroki) */
+.koraki {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--rob); border-radius: 999px; background: #fff;
+  padding: .2rem;
+}
+.koraki input {
+  width: 2.6rem; border: 0; text-align: center; font-weight: 700; font-size: 1.1rem;
+  background: transparent; color: var(--crnilo); -moz-appearance: textfield;
+}
+.koraki input::-webkit-outer-spin-button, .koraki input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.koraki input:focus { outline: none; }
+.koraki:focus-within { border-color: var(--zamet); box-shadow: 0 0 0 .25rem var(--bs-focus-ring-color); }
+.korak {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 0;
+  background: #f4eddd; color: #7a5d1f; font-size: 1.3rem; font-weight: 600; line-height: 1;
+}
+.korak:hover { background: var(--zamet); color: var(--crnilo); }
+
+.pravilo {
+  background: #f9f5ec; border-radius: .8rem; padding: .85rem 1rem;
+  font-size: .9rem; color: var(--siva);
+}
+.pravilo strong { color: var(--crnilo); }
+
+.vrstica-dieta {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .45rem 0; border-bottom: 1px solid #f0eadf;
+}
+.vrstica-dieta .koraki { padding: .1rem; }
+.vrstica-dieta .korak { width: 2.1rem; height: 2.1rem; font-size: 1.15rem; }
+.vrstica-dieta.ostali { border-bottom: 0; color: var(--siva); padding-top: .75rem; }
+.vrstica-dieta.ostali strong { color: var(--crnilo); font-size: 1.1rem; }
+.napaka-prehrana {
+  margin-top: .5rem; padding: .7rem .9rem; border-radius: .6rem;
+  background: #fbeaea; color: #7c1d17; font-size: .9rem;
+}
+.tabela-prijav .obroki { font-size: .9rem; line-height: 1.45; }
