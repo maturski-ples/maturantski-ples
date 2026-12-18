@@ -19,6 +19,15 @@ docker compose up --build
 
 Ustaviš s `Ctrl+C` ali `docker compose down`.
 
+Ukazi za bazo (ko aplikacija teče):
+
+```
+docker compose exec web flask --app app ustvari-admina
+docker compose exec web flask --app app seed
+```
+
+Prvi naredi admina (vpraša za ime in geslo), drugi doda 30 testnih prijav.
+
 ## Testi
 
 ```
