@@ -1,7 +1,10 @@
 import os
+
+import click
 from flask import Flask, render_template
 from sqlalchemy import text
-from models import db
+from models import db, Admin
+import seed
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///lokalna.db")
@@ -21,6 +24,33 @@ def health():
         return {"status": "ok", "database": "ok"}
     except Exception as e:
         return {"status": "error", "database": str(e)}, 500
+
+
+@app.cli.command("ustvari-admina")
+@click.option("--uporabnisko-ime", prompt="Uporabniško ime")
+@click.password_option("--geslo", prompt="Geslo", confirmation_prompt="Ponovi geslo")
+def ustvari_admina(uporabnisko_ime, geslo):
+    """Naredi novega admina."""
+    db.create_all()
+    if Admin.query.filter_by(uporabnisko_ime=uporabnisko_ime).first():
+        click.echo(f"Admin {uporabnisko_ime} že obstaja.")
+        return
+    admin = Admin(uporabnisko_ime=uporabnisko_ime)
+    admin.nastavi_geslo(geslo)
+    db.session.add(admin)
+    db.session.commit()
+    click.echo(f"Admin {uporabnisko_ime} je ustvarjen.")
+
+
+@app.cli.command("seed")
+def seed_ukaz():
+    """Doda okoli 30 testnih prijav."""
+    db.create_all()
+    dodano = seed.napolni()
+    if dodano:
+        click.echo(f"Dodanih {dodano} testnih prijav.")
+    else:
+        click.echo("V bazi že so prijave, nisem dodal nič.")
 
 
 if __name__ == "__main__":
