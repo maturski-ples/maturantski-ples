@@ -6,3 +6,4 @@ Vsak se doda s svojim prvim PR.
 | --- | --- | --- |
 | Dejan Djukanović | @Darkzziie | Vodja projekta |
 | Maruša Haas | @marusahaas13 | Frontend |
+| Rok Cesar | @Rokii2k | Backend |
