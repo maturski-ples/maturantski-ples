@@ -43,6 +43,15 @@ def health():
         return {"status": "ok", "database": "ok"}
     except Exception as e:
         return {"status": "error", "database": str(e)}, 500
+    
+
+RAZREDI = ["4.a", "4.b", "4.c", "4.d"]
+
+
+@app.route("/prijava")
+def prijava():
+    # Zaenkrat samo prikaže obrazec. Shranjevanje (POST) doda backend v #25.
+    return render_template("prijava.html", podatki={}, napake={}, razredi=RAZREDI)
 
 
 @app.cli.command("ustvari-admina")
