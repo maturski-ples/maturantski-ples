@@ -4,6 +4,11 @@
     <div class="card-body">
         <h1 class="h3">Prijava na maturantski ples</h1>
         <p>Aplikacija teče. Obrazec za prijavo bo tukaj.</p>
+        <h2 class="h5">Skeniraj QR-kodo za prijavo</h2>
+
+        <img src="{{ url_for('qr_koda') }}"
+             alt="QR koda za prijavo"
+             style="max-width: 300px; width: 100%;">
         <p>Stanje baze: <a href="/health">/health</a></p>
     </div>
 </div>
