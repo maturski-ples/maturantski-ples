@@ -1,9 +1,12 @@
 import os
+import io
+import qrcode
 
 import click
-from flask import Flask, render_template
+from flask import Flask, render_template, send_file, request
 from sqlalchemy import text
 from models import db, Admin
+from dotenv import load_dotenv
 import seed
 
 app = Flask(__name__)
@@ -15,6 +18,22 @@ db.init_app(app)
 @app.route("/")
 def index():
     return render_template("index.html")
+
+load_dotenv()
+QR_BASE_URL = os.environ.get("QR_BASE_URL","http://127.0.0.1:5000")
+
+@app.route("/qr-koda")
+def qr_koda():
+    prijava_url = f"{QR_BASE_URL.rstrip('/')}/prijava"
+    qr = qrcode.make(prijava_url)
+    img_io = io.BytesIO()
+    qr.save(img_io, format="PNG")
+    img_io.seek(0)
+    return send_file(img_io, mimetype="image/png")
+
+@app.route("/qr")
+def prikaz_qr():
+    return render_template("qr.html")
 
 
 @app.route("/health")

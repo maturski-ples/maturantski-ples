@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR koda za prijavo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        img {
+            width: 350px;
+            max-width: 85vw;
+            height: auto;
+        }
+
+        @media print {
+            body {
+                min-height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Prijava na maturantski ples</h1>
+    <img src="{{ url_for('qr_koda') }}" alt="QR koda za prijavo">
+</body>
+</html>
