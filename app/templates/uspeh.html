@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{#
+  Potrditev prijave (#27).
+  Pot v app.py pošlje:
+    prijava - shranjena prijava (objekt Prijava iz models.py ali slovar z enakimi imeni polj)
+  "Običajni meni" se izračuna sam: st_oseb minus vsi posebni obroki.
+#}
+
+{% block title %}Prijava je oddana{% endblock %}
+{% block body_class %}dijak{% endblock %}
+
+{% block body %}
+{% set posebni = [
+  ("vegetarijansko", prijava.st_vegetarijansko or 0),
+  ("vegansko", prijava.st_vegansko or 0),
+  ("brez glutena", prijava.st_brez_glutena or 0),
+  ("brez laktoze", prijava.st_brez_laktoze or 0),
+] %}
+{% set obicajni = prijava.st_oseb - (posebni | sum(attribute=1)) %}
+<div class="ozadje-stran" aria-hidden="true">
+  {% for slika in ["ozadje.jpg", "ozadje-2.jpg", "ozadje-3.jpg", "ozadje-4.jpg", "ozadje-5.jpg", "ozadje-6.jpg", "ozadje-7.jpg", "ozadje-8.jpg", "ozadje-9.jpg"] %}
+  <span style="--i: {{ loop.index0 }}; background-image: url('{{ url_for('static', filename='img/' ~ slika) }}')"></span>
+  {% endfor %}
+</div>
+<header class="vabilo-glava">
+  <p class="uvod">Se vidimo na</p>
+  <h1>Maturantski ples<span class="leto">2027</span></h1>
+</header>
+
+<main class="px-3">
+  <section class="vabilo text-center">
+    <div class="kljukica" aria-hidden="true">✓</div>
+    <h2>Prijava je oddana</h2>
+    <p class="pod-naslov mb-0">Hvala, {{ prijava.ime }}. Tvoje mesto na plesu je zabeleženo.</p>
+
+    <dl class="povzetek text-start">
+      <div><dt>Ime in priimek</dt><dd>{{ prijava.ime }} {{ prijava.priimek }}</dd></div>
+      <div><dt>Email</dt><dd>{{ prijava.email }}</dd></div>
+      <div><dt>Razred</dt><dd>{{ prijava.razred }}</dd></div>
+      <div><dt>Število oseb</dt><dd>{{ prijava.st_oseb }}</dd></div>
+      <div>
+        <dt>Prehrana</dt>
+        <dd>
+          {% for vrsta, stevilo in posebni if stevilo > 0 %}
+          <span class="d-block">{{ stevilo }}× {{ vrsta }}</span>
+          {% endfor %}
+          {% if obicajni > 0 %}
+          <span class="d-block">{{ obicajni }}× običajni meni</span>
+          {% endif %}
+        </dd>
+      </div>
+      <div><dt>Alergije</dt><dd>{{ prijava.alergije or "Brez" }}</dd></div>
+      <div><dt>Opombe</dt><dd>{{ prijava.opombe or "Brez" }}</dd></div>
+    </dl>
+
+    <p class="form-text mt-4 mb-0">Za spremembe prijave piši organizatorjem plesa.</p>
+  </section>
+</main>
+
+<footer class="noga-dijak">To stran lahko zdaj zapreš.</footer>
+{% endblock %}

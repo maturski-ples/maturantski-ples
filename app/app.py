@@ -1,9 +1,9 @@
 import os
 
 import click
-from flask import Flask, render_template
+from flask import Flask, redirect, render_template, request, session, url_for
 from sqlalchemy import text
-from models import db, Admin
+from models import db, Admin, Prijava
 import seed
 
 app = Flask(__name__)
@@ -33,6 +33,28 @@ RAZREDI = ["4.a", "4.b", "4.c", "4.d"]
 def prijava():
     # Zaenkrat samo prikaže obrazec. Shranjevanje (POST) doda backend v #25.
     return render_template("prijava.html", podatki={}, napake={}, razredi=RAZREDI)
+
+
+PRIMER_PRIJAVE = {
+    "ime": "Janez", "priimek": "Novak", "email": "janez.novak@gmail.com",
+    "razred": "4.b", "st_oseb": 3,
+    "st_vegetarijansko": 1, "st_vegansko": 0, "st_brez_glutena": 1, "st_brez_laktoze": 0,
+    "alergije": "Oreščki", "opombe": None,
+}
+
+
+@app.route("/prijava/uspeh")
+def uspeh():
+    # Potrditev po oddani prijavi (#27).
+    # Backend (#25) po shranjevanju nastavi session["prijava_id"] in preusmeri sem.
+    # /prijava/uspeh?primer=1 pokaže stran s testnimi podatki (za pregled dizajna).
+    if request.args.get("primer"):
+        return render_template("uspeh.html", prijava=PRIMER_PRIJAVE)
+    prijava_id = session.get("prijava_id")
+    prijava = db.session.get(Prijava, prijava_id) if prijava_id else None
+    if prijava is None:
+        return redirect(url_for("prijava"))
+    return render_template("uspeh.html", prijava=prijava)
 
 
 @app.cli.command("ustvari-admina")
