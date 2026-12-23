@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Prijava oddana — Maturantski ples 2027{% endblock %}
+{% block body_class %}dijak{% endblock %}
+
+{% block body %}
+<div class="ozadje-stran" aria-hidden="true">
+  {% for slika in ["ozadje.jpg", "ozadje-2.jpg", "ozadje-3.jpg", "ozadje-4.jpg", "ozadje-5.jpg", "ozadje-6.jpg", "ozadje-7.jpg", "ozadje-8.jpg", "ozadje-9.jpg"] %}
+  <span style="--i: {{ loop.index0 }}; background-image: url('{{ url_for('static', filename='img/' ~ slika) }}')"></span>
+  {% endfor %}
+</div>
+
+<header class="vabilo-glava">
+  <p class="uvod">Maturantski ples</p>
+  <h1>Prijava oddana<span class="leto">2027</span></h1>
+</header>
+
+<main class="px-3">
+  <section class="vabilo text-center">
+    <h2>Hvala za prijavo</h2>
+    <p class="pod-naslov">Tvoja prijava je bila uspešno shranjena v bazo.</p>
+    <a href="{{ url_for('prijava') }}" class="btn btn-ples w-100 mt-3">Nazaj na prijavni obrazec</a>
+  </section>
+</main>
+
+<footer class="noga-dijak">Vprašanja? Piši organizatorjem plesa.</footer>
+{% endblock %}
